@@ -7,6 +7,7 @@ import ChatButton from "@/components/layout/ChatButton";
 import Providers from "@/components/layout/Providers";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
+import Splash from "@/components/layout/Splash";
 import { site } from "@/data/site";
 
 const heading = Jost({ subsets: ["latin"], variable: "--font-heading" });
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <Providers>
+            <Splash />
             <Suspense>
               <SiteHeader />
             </Suspense>

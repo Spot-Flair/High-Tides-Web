@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Box, { type BoxProps } from "@mui/material/Box";
 import { gsap, MOTION_OK, SplitText, useGSAP } from "@/lib/gsap";
+import { splashDelay } from "@/lib/splash";
 
 /** Entrance timeline for the server-rendered hero markup. */
 export default function HeroMotion(props: BoxProps) {
@@ -14,7 +15,7 @@ export default function HeroMotion(props: BoxProps) {
       mm.add(MOTION_OK, () => {
         const split = SplitText.create("[data-hero=title]", { type: "lines,words,chars" });
         gsap
-          .timeline({ defaults: { ease: "power3.out" } })
+          .timeline({ delay: splashDelay(), defaults: { ease: "power3.out" } })
           .from("[data-hero=badge]", { scale: 0, duration: 1 }, 0.3)
           .from("[data-hero=social]", { autoAlpha: 0, y: 20, duration: 0.8 }, 0.3)
           .from(split.chars, { autoAlpha: 0, x: -20, skewX: 12, duration: 0.7, stagger: 0.025 }, 0.4)

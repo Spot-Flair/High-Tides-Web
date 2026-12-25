@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Box, { type BoxProps } from "@mui/material/Box";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { splashDelay } from "@/lib/splash";
 
 type Props = BoxProps & {
   y?: number;
@@ -24,7 +25,7 @@ export default function Reveal({ y = 30, stagger = 0.1, delay = 0, self = false,
         const targets = self ? [root] : gsap.utils.toArray<HTMLElement>("[data-reveal]", root);
         if (!targets.length) return;
         gsap.from(targets, {
-          autoAlpha: 0, y, duration: 1, ease: "power3.out", stagger, delay, clearProps: "transform,opacity,visibility",
+          autoAlpha: 0, y, duration: 1, ease: "power3.out", stagger, delay: delay + splashDelay(), clearProps: "transform,opacity,visibility",
           scrollTrigger: { trigger: root, start: "top 85%", once: true },
         });
       });
