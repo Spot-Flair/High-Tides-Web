@@ -22,7 +22,8 @@ export default function StoryPage() {
         <Typography variant="h1" color="textSecondary" sx={{ fontSize: { xs: 35, md: 47 } }}>
           <FlipWords words={["Weligama", "Sri Lanka", "The Ocean"]} />
         </Typography>
-        <Reveal stagger={0.05} sx={{ mt: "22px", maxWidth: 446 }}>
+        {/* Tablet: the column stops where the photo (44% wide) begins. */}
+        <Reveal stagger={0.05} sx={{ mt: "22px", maxWidth: { xs: 446, sm: "min(446px, calc(56vw - 48px))", md: 446 } }}>
           {story.map((section) => (
             <Box component="section" key={section.title} sx={{ mb: "28px" }}>
               <Typography data-reveal variant="h3" component="h2" color="textSecondary" sx={{ fontSize: { xs: 16.2, sm: 19 } }}>{section.title}</Typography>
