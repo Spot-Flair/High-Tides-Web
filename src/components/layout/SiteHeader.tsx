@@ -8,7 +8,7 @@ import ButtonBase from "@mui/material/ButtonBase";
 import BookRoomButton from "@/components/ui/BookRoomButton";
 import Icon from "@/components/ui/Icon";
 import Link from "@/components/ui/Link";
-import Wordmark from "@/components/ui/Wordmark";
+import Logo from "@/components/ui/Logo";
 import { navigation, site, type NavItem } from "@/data/site";
 
 const MobileMenu = dynamic(() => import("./MobileMenu"), { ssr: false });
@@ -40,21 +40,21 @@ export default function SiteHeader() {
       sx={{
         position: stuck ? "fixed" : "absolute", top: 0, zIndex: 30, height: { xs: 64, md: 69 },
         insetInline: 0, mx: "auto", width: 1, maxWidth: { md: 1090 }, borderRadius: { md: "0 0 4px 4px" },
-        bgcolor: "rgba(255,255,255,.78)", backdropFilter: "blur(20px)", boxShadow: "0 5px 30px rgba(4,42,81,.05)",
+        bgcolor: "rgba(255,255,255,.78)", backdropFilter: "blur(20px)", boxShadow: "0 5px 30px rgba(27,63,63,.05)",
         "@keyframes header-in": { from: { transform: "translateY(-100%)" } },
         animation: stuck ? "header-in .5s cubic-bezier(.2,.8,.2,1)" : undefined,
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", height: 1, pl: { xs: "18px", sm: "40px", md: "35px" }, pr: { xs: "18px", sm: "40px", md: "24px" } }}>
         <Box component={Link} href="/" sx={{ width: { xs: 122, md: 137 }, flexShrink: 0 }}>
-          <Wordmark title={`${site.name} home`} />
+          <Logo size={56} alt={`${site.name} home`} />
         </Box>
         <Box component="nav" aria-label="Main" sx={{ display: { xs: "none", md: "block" }, ml: "81px", height: 1 }}>
           <Box component="ul" sx={{ display: "flex", height: 1, gap: "31px" }}>
             {navigation.map((item) => <DesktopItem key={item.label} item={item} active={isActive(item, pathname)} />)}
           </Box>
         </Box>
-        <BookRoomButton sx={{ display: { xs: "none", md: "inline-flex" }, ml: "auto", width: 146, height: 40, borderRadius: 20, bgcolor: "primary.main", color: "#fff", typography: "button", transition: "background-color .3s, box-shadow .3s", "&:hover": { bgcolor: "secondary.main", boxShadow: "0 8px 20px rgba(241,100,70,.35)" } }}>
+        <BookRoomButton sx={{ display: { xs: "none", md: "inline-flex" }, ml: "auto", width: 146, height: 40, borderRadius: 20, bgcolor: "primary.main", color: "#fff", typography: "button", transition: "background-color .3s, box-shadow .3s", "&:hover": { bgcolor: "secondary.main", boxShadow: "0 8px 20px rgba(168,100,47,.35)" } }}>
           Book a room
         </BookRoomButton>
         <ButtonBase
@@ -74,7 +74,7 @@ export default function SiteHeader() {
 
 function DesktopItem({ item, active }: { item: NavItem; active: boolean }) {
   const [open, setOpen] = useState(false);
-  const color = active ? "primary.main" : "#6079a3";
+  const color = active ? "primary.main" : "#557877";
   return (
     <Box
       component="li"
@@ -94,10 +94,10 @@ function DesktopItem({ item, active }: { item: NavItem; active: boolean }) {
         {item.children && <Box component="span" sx={{ transition: "transform .3s", transform: open ? "rotate(180deg)" : "none" }}><Icon name="chevronDown" size={12} strokeWidth={2.5} /></Box>}
       </Box>
       {item.children && (
-        <Box component="ul" sx={{ position: "absolute", top: 69, left: 0, width: 232, py: "15px", bgcolor: "#fff", borderRadius: "0 0 4px 4px", boxShadow: "0 15px 40px rgba(4,42,81,.1)", opacity: open ? 1 : 0, visibility: open ? "visible" : "hidden", transform: open ? "none" : "translateY(8px)", transition: "opacity .25s, transform .25s, visibility .25s" }}>
+        <Box component="ul" sx={{ position: "absolute", top: 69, left: 0, width: 232, py: "15px", bgcolor: "#fff", borderRadius: "0 0 4px 4px", boxShadow: "0 15px 40px rgba(27,63,63,.1)", opacity: open ? 1 : 0, visibility: open ? "visible" : "hidden", transform: open ? "none" : "translateY(8px)", transition: "opacity .25s, transform .25s, visibility .25s" }}>
           {item.children.map((child) => (
             <li key={child.label}>
-              <Box component={Link} href={child.href} onClick={() => setOpen(false)} sx={{ display: "flex", alignItems: "center", height: 29, px: "20px", typography: "button", fontSize: 12, color: "#8d9db5", transition: "color .2s", "&:hover": { color: "primary.main" } }}>{child.label}</Box>
+              <Box component={Link} href={child.href} onClick={() => setOpen(false)} sx={{ display: "flex", alignItems: "center", height: 29, px: "20px", typography: "button", fontSize: 12, color: "#6f8a89", transition: "color .2s", "&:hover": { color: "primary.main" } }}>{child.label}</Box>
             </li>
           ))}
         </Box>

@@ -1,24 +1,62 @@
 import type { StaticImageData } from "next/image";
-import { roomClassic, roomClassicWide, roomDeluxe, roomFamily, roomJunior, swing, terrace } from "@/assets/images";
+import {
+  kingBath, kingBed, kingCanopy, kingRoom, queenBath, queenBed, queenMirror, superiorBath, superiorBeds, superiorCorner, twinBath, twinBeds, twinMirror, twinRoom,
+} from "@/assets/images";
 
 export type Room = {
-  slug: string; name: string; price: number; guests: number; beds: number; area: number; areaFt?: number;
-  description: string; image: StaticImageData; wideImage?: StaticImageData; gallery: StaticImageData[];
+  slug: string; name: string; guests: number; beds: number; bedType: string; area: number;
+  /** Nightly rate in LKR before taxes, as listed on Booking.com for 7-8 January 2027. */
+  price: number;
+  /** Room id on Booking.com, used to open the listing at this room. */
+  bookingId: string;
+  description: string; details: [string, string]; image: StaticImageData; gallery: StaticImageData[];
   /** "sidebar": sticky details card. "hero": full-width photo with a booking card. */
   layout: "sidebar" | "hero"; anchor: string;
 };
 
 export const rooms: Room[] = [
-  { slug: "family-room", name: "Family Room", price: 249, guests: 6, beds: 3, area: 60, layout: "sidebar", anchor: "family", image: roomFamily, gallery: [roomFamily, terrace, roomClassic, roomDeluxe], description: "Designed for families, with ample space and thoughtful features for everyone." },
-  { slug: "deluxe-room", name: "Deluxe Room", price: 199, guests: 4, beds: 1, area: 40, layout: "hero", anchor: "deluxe", image: roomDeluxe, gallery: [swing, roomDeluxe, terrace, roomFamily], description: "Spacious and stylish, offering a touch of luxury for a more indulgent stay." },
-  { slug: "classic-room", name: "Classic Room", price: 149, guests: 2, beds: 1, area: 25, areaFt: 290, layout: "hero", anchor: "classic", image: roomClassic, wideImage: roomClassicWide, gallery: [terrace, roomClassic, swing, roomFamily], description: "Cozy and comfortable, perfect for solo travelers or couples seeking essentials." },
-  { slug: "junior-suite", name: "Junior Suite", price: 299, guests: 8, beds: 2, area: 90, layout: "hero", anchor: "suites", image: roomJunior, gallery: [roomJunior, terrace, roomDeluxe, swing], description: "Luxurious and expansive, ideal for guests who desire extra space and elegance." },
+  {
+    slug: "deluxe-twin-room", name: "Deluxe Twin Room", price: 27660, guests: 2, beds: 2, bedType: "2 single beds", area: 35, bookingId: "1788029403", layout: "sidebar", anchor: "twin",
+    image: twinBeds, gallery: [twinBeds, twinRoom, twinMirror, twinBath],
+    description: "Two single beds in a bright 35 m² room, a good fit for friends on a surf trip.",
+    details: [
+      "The Deluxe Twin Room has two single beds, air conditioning and a wardrobe, with rattan furniture and woven rugs throughout. At 35 m² there is space for two travellers and their bags.",
+      "The private bathroom has a shower, a toilet and fresh towels. WiFi is free in the room, and the shared terrace and pantry are open to you during your stay.",
+    ],
+  },
+  {
+    slug: "deluxe-king-room", name: "Deluxe King Room", price: 24660, guests: 2, beds: 1, bedType: "1 king bed", area: 35, bookingId: "1788029401", layout: "hero", anchor: "king",
+    image: kingBed, gallery: [kingRoom, kingCanopy, kingBed, kingBath],
+    description: "A king-size four-poster bed, 35 m² of space and your own bathroom.",
+    details: [
+      "The Deluxe King Room is a 35 m² double with a king-size four-poster bed, air conditioning and a wardrobe. Rattan furniture and woven lamps give it the same coastal style as the rest of the house.",
+      "There are two Deluxe King Rooms, so details differ slightly between them. Both have a private bathroom with a shower, a toilet and towels, plus free WiFi.",
+    ],
+  },
+  {
+    slug: "standard-queen-room", name: "Standard Queen Room", price: 21661, guests: 2, beds: 1, bedType: "1 queen bed", area: 30, bookingId: "1788029405", layout: "hero", anchor: "standard",
+    image: queenBed, gallery: [queenBed, queenMirror, queenBath],
+    description: "Our 30 m² double with a queen bed, air conditioning and a private bathroom.",
+    details: [
+      "The Standard Queen Room is a 30 m² double with one queen bed, air conditioning and a wardrobe. It is the simplest way to stay at High Tides, for one or two people.",
+      "It has its own bathroom with a shower, a toilet and towels, plus free WiFi. The shared terrace and pantry are just outside your door.",
+    ],
+  },
+  {
+    slug: "superior-double-room", name: "Superior Double Room", price: 24660, guests: 2, beds: 2, bedType: "2 single beds", area: 35, bookingId: "1788029406", layout: "hero", anchor: "superior",
+    image: superiorBeds, gallery: [superiorBeds, superiorCorner, superiorBath],
+    description: "A 35 m² room with two single beds, air conditioning and a private bathroom.",
+    details: [
+      "The Superior Double Room measures 35 m² and is set up with two single beds, air conditioning and a wardrobe. A full-length rattan mirror and open shelves leave room to unpack.",
+      "Its private bathroom has a shower, a toilet and towels, and WiFi is free in the room.",
+    ],
+  },
 ];
 
 export const getRoom = (slug: string) => rooms.find((room) => room.slug === slug);
-export const formatPrice = (value: number) => `$${value.toFixed(2)}`;
+export const formatPrice = (value: number) => `LKR ${value.toLocaleString("en-US")}`;
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const bySlug = (...slugs: string[]) => slugs.map((slug) => rooms.find((room) => room.slug === slug)!);
-export const homeRooms = bySlug("junior-suite", "classic-room", "deluxe-room", "family-room");
-export const bookingRooms = bySlug("junior-suite", "classic-room", "deluxe-room", "family-room");
+export const homeRooms = bySlug("superior-double-room", "standard-queen-room", "deluxe-king-room", "deluxe-twin-room");
+export const bookingRooms = homeRooms;

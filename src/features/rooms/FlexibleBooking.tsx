@@ -18,8 +18,8 @@ export function FlexibleBooking() {
   return (
     <>
       <Typography data-reveal variant="h3" component="h2" color="textSecondary">Flexible booking</Typography>
-      <Typography data-reveal sx={{ mt: "24px" }}>Enjoy peace of mind with our flexible cancellation policy. Cancel your reservation 3 days before your scheduled arrival and receive a full refund.</Typography>
-      <Box data-reveal sx={{ display: "flex", gap: "16px", mt: "35px", mb: "58px" }}><Icon name="calendarCheck" size={22} />Free Cancellation: Cancel up to 3 days before your stay for a full refund.</Box>
+      <Typography data-reveal sx={{ mt: "24px" }}>Many of our rates can be cancelled for free. The last day to cancel depends on your room and dates, and Booking.com shows it before you confirm.</Typography>
+      <Box data-reveal sx={{ display: "flex", gap: "16px", mt: "35px", mb: "58px" }}><Icon name="calendarCheck" size={22} />Free cancellation is available on flexible rates.</Box>
       <AvailabilityCalendar />
     </>
   );

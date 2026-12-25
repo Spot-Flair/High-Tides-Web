@@ -13,11 +13,11 @@ declare module "@mui/material/styles" {
   }
   interface Palette {
     sky: { main: string; light: string };
-    sand: { main: string };
+    sand: { main: string; dark: string };
   }
   interface PaletteOptions {
     sky?: { main: string; light: string };
-    sand?: { main: string };
+    sand?: { main: string; dark: string };
   }
 }
 declare module "@mui/material/Typography" {
@@ -35,19 +35,20 @@ const breakpoints = { values: { xs: 0, sm: 768, md: 1100, lg: 1280, xl: 1536 } }
 const tablet = `@media (min-width:${breakpoints.values.sm}px)`;
 const desktop = `@media (min-width:${breakpoints.values.md}px)`;
 
+// Teal and cream are sampled from the logo; the accent comes from the rattan and wood in the house.
 const theme = createTheme({
   cssVariables: true,
   breakpoints,
   spacing: 5,
   shape: { borderRadius: 5 },
   palette: {
-    primary: { main: "#042a51", contrastText: "#ffffff" },
-    secondary: { main: "#f16446", contrastText: "#ffffff" },
-    background: { default: "#fcfbff", paper: "#ffffff" },
-    text: { primary: "#042a51", secondary: "#043c7c", disabled: "#b4bfcb" },
-    divider: "#e9ebf1",
-    sky: { main: "#e3f6fd", light: "#f2fafd" },
-    sand: { main: "#f0c990" },
+    primary: { main: "#225d5c", contrastText: "#ffffff" },
+    secondary: { main: "#a8642f", contrastText: "#ffffff" },
+    background: { default: "#fefcf9", paper: "#ffffff" },
+    text: { primary: "#1b3f3f", secondary: "#225d5c", disabled: "#a5b4b2" },
+    divider: "#ebe4d9",
+    sky: { main: "#f5ede3", light: "#faf5ee" },
+    sand: { main: "#f5ede3", dark: "#dba976" },
   },
   typography: {
     fontFamily: body,
@@ -69,7 +70,7 @@ const theme = createTheme({
         body: { overflowX: "clip" },
         a: { color: "inherit", textDecoration: "none" },
         "ul,ol": { listStyle: "none", margin: 0, padding: 0 },
-        ":focus-visible": { outline: "2px solid #1553a8", outlineOffset: 2 },
+        ":focus-visible": { outline: "2px solid #2b7f7c", outlineOffset: 2 },
         "@media (prefers-reduced-motion: reduce)": {
           html: { scrollBehavior: "auto" },
           "*, *::before, *::after": { animationDuration: "0.01ms !important", animationIterationCount: "1 !important", transitionDuration: "0.01ms !important" },

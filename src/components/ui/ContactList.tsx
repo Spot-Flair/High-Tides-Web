@@ -3,11 +3,11 @@ import { site, telHref } from "@/data/site";
 import Icon from "./Icon";
 import IconCircle from "./IconCircle";
 
-const { phone, email, address } = site.contact;
+const { phone, instagram, address } = site.contact;
 const items = [
   { icon: "phoneChat", label: `Call: ${phone}`, href: telHref(phone) },
-  { icon: "at", label: `Mail: ${email}`, href: `mailto:${email}` },
-  { icon: "locate", label: `Visit: ${address}`, href: `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}` },
+  { icon: "at", label: `Message: ${instagram}`, href: site.links.instagramChat },
+  { icon: "locate", label: `Visit: ${address}`, href: site.mapUrl },
 ] as const;
 
 export default function ContactList() {

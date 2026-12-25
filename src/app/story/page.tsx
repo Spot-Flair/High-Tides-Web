@@ -2,25 +2,25 @@ import type { Metadata } from "next";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Image from "next/image";
-import { ocean } from "@/assets/images";
+import { entrance } from "@/assets/images";
 import FlipWords from "@/components/animation/FlipWords";
 import Reveal from "@/components/animation/Reveal";
 import PageContainer from "@/components/ui/PageContainer";
-import { awards, story } from "@/data/content";
+import { roomNames, story } from "@/data/content";
 
 export const metadata: Metadata = { title: "Story", description: story[0].text };
 
 export default function StoryPage() {
   return (
     <Box sx={{ position: "relative" }}>
-      {/* Phones: the photo is placed on a matching sky so the guest keeps the same size as on larger screens. */}
-      <Box aria-hidden sx={{ display: { sm: "none" }, position: "absolute", insetInline: 0, top: 0, height: 960, background: "linear-gradient(#f2f6f9, #f5f9fb 65%, #cfe2f0 90%, transparent)" }} />
-      <Box sx={{ position: "absolute", top: { xs: 241, sm: 0 }, right: 0, left: { xs: "calc(100% - 311px)", sm: "auto" }, width: { xs: 311, sm: "73%" }, height: { xs: 623, sm: 1000 }, maskImage: { xs: "linear-gradient(90deg, transparent, #000 35%), linear-gradient(transparent, #000 35%, #000 82%, transparent)", sm: "linear-gradient(90deg, transparent, #000 30%), linear-gradient(#000 65%, transparent)" }, maskComposite: "intersect", "& img": { objectPosition: { xs: "0% 50%", sm: "25% 50%", md: "50% 45%" } } }}>
-        <Image src={ocean} alt="Guest resting at the edge of an infinity pool" fill sizes="(max-width: 767px) 660px, 73vw" placeholder="blur" loading="eager" fetchPriority="high" style={{ objectFit: "cover" }} />
+      {/* Phones: the photo is kept faint so the text on top of it stays readable. */}
+      <Box aria-hidden sx={{ display: { sm: "none" }, position: "absolute", insetInline: 0, top: 0, height: 960, background: "linear-gradient(#f5ede3, transparent)" }} />
+      <Box sx={{ position: "absolute", top: { xs: 241, sm: 0 }, right: 0, left: { xs: "calc(100% - 311px)", sm: "auto" }, width: { xs: 311, sm: "44%", md: "52%" }, height: { xs: 623, sm: 1000 }, opacity: { xs: 0.3, sm: 1 }, maskImage: { xs: "linear-gradient(90deg, transparent, #000 35%), linear-gradient(transparent, #000 35%, #000 82%, transparent)", sm: "linear-gradient(90deg, transparent, #000 30%), linear-gradient(#000 65%, transparent)" }, maskComposite: "intersect", "& img": { objectPosition: "50% 60%" } }}>
+        <Image src={entrance} alt="Entrance of High Tides with wooden shutters and woven lamps" fill sizes="(max-width: 767px) 420px, 52vw" placeholder="blur" loading="eager" fetchPriority="high" style={{ objectFit: "cover" }} />
       </Box>
       <PageContainer sx={{ position: "relative", pt: { xs: "102px", sm: "160px", md: "203px" }, pb: { xs: "90px", md: "70px" } }}>
         <Typography variant="h1" color="textSecondary" sx={{ fontSize: { xs: 35, md: 47 } }}>
-          <FlipWords words={["London", "Ibiza", "Rome"]} />
+          <FlipWords words={["Weligama", "Sri Lanka", "The Ocean"]} />
         </Typography>
         <Reveal stagger={0.05} sx={{ mt: "22px", maxWidth: 446 }}>
           {story.map((section) => (
@@ -30,7 +30,7 @@ export default function StoryPage() {
             </Box>
           ))}
           <Box component="ul" sx={{ display: "grid", gap: "12px" }}>
-            {awards.map((award) => <li key={award} data-reveal>{award}</li>)}
+            {roomNames.map((name) => <li key={name} data-reveal>{name}</li>)}
           </Box>
         </Reveal>
       </PageContainer>

@@ -1,13 +1,13 @@
-import AdventureSection from "@/features/home/AdventureSection";
+import WelcomeSection from "@/features/home/WelcomeSection";
 import BookStaySection from "@/features/home/BookStaySection";
 import FeaturesGrid from "@/features/home/FeaturesGrid";
 import HeroSection from "@/features/home/HeroSection";
 import IntroBand from "@/features/home/IntroBand";
 import PerksGrid from "@/features/home/PerksGrid";
 import RoomsSlider from "@/features/home/RoomsSlider";
-import SailingSection from "@/features/home/SailingSection";
-import TestimonialsSection from "@/features/home/TestimonialsSection";
-import VenuesSection from "@/features/home/VenuesSection";
+import CoastSection from "@/features/home/CoastSection";
+import HostsSection from "@/features/home/HostsSection";
+import AroundSection from "@/features/home/AroundSection";
 
 export default function HomePage() {
   return (
@@ -15,12 +15,12 @@ export default function HomePage() {
       <HeroSection />
       <IntroBand />
       <FeaturesGrid />
-      <AdventureSection />
-      <SailingSection />
-      <VenuesSection />
+      <WelcomeSection />
+      <CoastSection />
+      <AroundSection />
       <RoomsSlider />
       <PerksGrid />
-      <TestimonialsSection />
+      <HostsSection />
       <BookStaySection />
     </>
   );

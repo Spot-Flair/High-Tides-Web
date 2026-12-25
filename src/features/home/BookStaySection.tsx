@@ -10,10 +10,10 @@ export default function BookStaySection() {
     <PageContainer component="section" sx={{ pt: { xs: "90px", md: "161px" }, pb: { xs: "90px", md: "97px" }, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1.3fr", md: "350px 598px" }, justifyContent: "space-between", gap: "50px" }}>
       <Reveal sx={{ pt: { sm: "50px" } }}>
         <Typography data-reveal variant="h2" color="textSecondary" sx={{ maxWidth: 300 }}>Book your stay now</Typography>
-        <Typography data-reveal sx={{ mt: "22px", mb: "20px" }}>Ready to set sail? Contact our concierge team to book your sailing adventure today. Whether you’re planning a romantic escape, a family outing, or an exhilarating solo trip, Paradise Hotel offers the perfect sailing experience for everyone.</Typography>
+        <Typography data-reveal sx={{ mt: "22px", mb: "20px" }}>Ready for the waves? Call us, send us a message on Instagram or choose your dates online. You will find us at 18 Samaraweera Place, a few steps from Weligama Beach and about 300 m from the railway station.</Typography>
         <ContactList />
       </Reveal>
-      <Box sx={{ height: { xs: 400, sm: 520 }, border: "10px solid #fff" }}><MapEmbed title="Map showing Paradise Hotel" /></Box>
+      <Box sx={{ height: { xs: 400, sm: 520 }, border: "10px solid #fff" }}><MapEmbed title="Map showing High Tides Guesthouse" /></Box>
     </PageContainer>
   );
 }

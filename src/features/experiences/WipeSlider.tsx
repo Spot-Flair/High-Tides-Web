@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Box from "@mui/material/Box";
 import Image from "next/image";
-import { boat, cruiseWide, resort } from "@/assets/images";
+import { aerial, beach, surfer } from "@/assets/images";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 const half = { position: "absolute", insetBlock: 0, width: "50%", overflow: "hidden" } as const;
@@ -29,11 +29,11 @@ export default function WipeSlider() {
 
   return (
     <Box ref={ref} sx={{ position: "relative", height: 1, overflow: "hidden" }}>
-      <Box data-first sx={{ ...half, left: 0 }}><Image src={boat} alt="Motor boat crossing a green bay" fill sizes="50vw" loading="eager" fetchPriority="high" style={{ objectFit: "cover" }} /></Box>
-      <Box data-first sx={{ ...half, right: 0 }}><Image src={cruiseWide} alt="Two guests on the deck of a yacht" fill sizes="50vw" loading="eager" style={{ objectFit: "cover" }} /></Box>
+      <Box data-first sx={{ ...half, left: 0 }}><Image src={surfer} alt="Surfer with a board looking out over the bay" fill sizes="50vw" loading="eager" fetchPriority="high" style={{ objectFit: "cover" }} /></Box>
+      <Box data-first sx={{ ...half, right: 0 }}><Image src={beach} alt="Weligama Beach seen through the trees" fill sizes="50vw" loading="eager" style={{ objectFit: "cover" }} /></Box>
       {["left", "right"].map((side) => (
         <Box key={side} data-second aria-hidden sx={{ ...half, [side]: 0, clipPath: "inset(0 0 0 100%)" }}>
-          <Box sx={{ position: "absolute", insetBlock: 0, [side]: 0, width: "200%" }}><Image src={resort} alt="" fill sizes="100vw" style={{ objectFit: "cover" }} /></Box>
+          <Box sx={{ position: "absolute", insetBlock: 0, [side]: 0, width: "200%" }}><Image src={aerial} alt="" fill sizes="100vw" style={{ objectFit: "cover" }} /></Box>
         </Box>
       ))}
     </Box>

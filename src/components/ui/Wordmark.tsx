@@ -1,12 +1,10 @@
-import { WORDMARKS } from "./wordmark-paths";
+import { WORDMARK } from "./wordmark-path";
 
-type Props = { variant?: keyof typeof WORDMARKS; color?: string; title?: string; style?: React.CSSProperties };
-
-export default function Wordmark({ variant = "full", color = "currentColor", title, style }: Props) {
-  const { width, d } = WORDMARKS[variant];
+/** "HIGH tides." lettering from the logo, set on one line. */
+export default function Wordmark({ title }: { title?: string }) {
   return (
-    <svg viewBox={`94 0 ${width - 94} 830`} fill={color} stroke={color} strokeWidth={variant === "full" ? 14 : 0} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true} style={{ display: "block", width: "100%", height: "auto", ...style }}>
-      <path d={d} />
+    <svg viewBox={`0 0 ${WORDMARK.width} ${WORDMARK.height}`} fill="currentColor" fillRule="evenodd" role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true} style={{ display: "block", width: "100%", height: "auto" }}>
+      <path d={WORDMARK.d} />
     </svg>
   );
 }

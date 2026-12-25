@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: site.name, title: site.title, description: site.description },
 };
 
-export const viewport: Viewport = { themeColor: "#042a51" };
+export const viewport: Viewport = { themeColor: "#225d5c" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -5,10 +5,10 @@ export default function IntroBand() {
   return (
     <Box component="section" sx={{ position: "relative", bgcolor: "sky.main", pt: { xs: "80px", md: "183px" }, pb: { xs: "100px", md: "160px" } }}>
       <IntroSection
-        eyebrow="Santorini, Greece"
-        heading="Nestled along the stunning coastline of the Mediterranean."
+        eyebrow="Weligama, Sri Lanka"
+        heading="A few steps from the waves on Sri Lanka’s south coast."
         headingWidth={980}
-        text="Welcome to Paradise Hotel, where the enchanting beauty of Greek Islands meet unparalleled luxury and comfort. Nestled along the pristine shores of the Aegean Sea, our hotel offers a serene retreat perfect for romantic getaways, family vacations, and solo adventures."
+        text="Welcome to High Tides, a small guesthouse for surfers and beach lovers. Our coastal style rooms are just 50 m from Weligama Beach and 100 m from town, with new furnishings, air conditioning and private bathrooms."
         textWidth={424}
         href="/story"
       />

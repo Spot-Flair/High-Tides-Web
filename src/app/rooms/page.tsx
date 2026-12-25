@@ -13,12 +13,12 @@ import WaveDivider from "@/components/ui/WaveDivider";
 import { activities } from "@/data/content";
 import { rooms } from "@/data/rooms";
 
-export const metadata: Metadata = { title: "Rooms", description: "Explore our room types and find the perfect accommodation." };
+export const metadata: Metadata = { title: "Rooms", description: "Six private rooms, a few steps from Weligama Beach." };
 
-const tabs = [{ id: "accommodation", label: "Accommodation" }, { id: "suites", label: "Suites" }, { id: "classic", label: "Classic" }, { id: "deluxe", label: "Deluxe" }, { id: "family", label: "Family" }];
+const tabs = [{ id: "accommodation", label: "Accommodation" }, { id: "superior", label: "Superior" }, { id: "standard", label: "Standard" }, { id: "king", label: "King" }, { id: "twin", label: "Twin" }];
 
 function HeroPhoto() {
-  const common = { alt: "Guest wrapped in a towel beside the pool", sizes: "100vw" };
+  const common = { alt: "Guest room with a four-poster bed and rattan furniture", sizes: "100vw" };
   const { props: { srcSet: mobile } } = getImageProps({ ...common, src: roomsHeroMobile });
   const { props } = getImageProps({ ...common, src: roomsHero, loading: "eager", fetchPriority: "high" });
   return (
@@ -35,15 +35,16 @@ export default function RoomsPage() {
     <>
       <Box sx={{ position: "relative", height: { xs: 730, sm: 600 }, color: "#fff", bgcolor: "#8a7f70" }}>
         <HeroPhoto />
+        <Box aria-hidden sx={{ position: "absolute", inset: 0, bgcolor: "rgba(27,63,63,.38)" }} />
         <Reveal sx={{ position: "absolute", insetInline: 0, top: { xs: 357, sm: 260 } }}><Typography data-reveal variant="display" align="center" sx={{ fontSize: { xs: 64, sm: 90, md: 120 }, letterSpacing: { md: "-0.03em" } }}>Rooms</Typography></Reveal>
         <WaveDivider color="sky.light" />
       </Box>
       <Box sx={{ bgcolor: "sky.light", pt: { xs: "75px", md: "123px" }, pb: { xs: "90px", md: "124px" } }}>
         <IntroSection
           eyebrow="Book Your Stay"
-          heading="Explore our room types and find the perfect accommodation."
+          heading="Six private rooms, a few steps from Weligama Beach."
           headingWidth={1090}
-          text="Each room type is designed with a unique blend of comfort, luxury, and style, ensuring your stay is as enjoyable as possible. Explore our selection and find the perfect accommodation for your visit."
+          text="Choose from four room types. Each one sleeps two and has new furnishings, air conditioning, a private bathroom and free fiber WiFi."
           textWidth={490}
           href="#accommodation"
         />

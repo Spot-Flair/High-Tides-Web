@@ -10,7 +10,7 @@ const frames = [
   { width: { xs: "80%", sm: 215, md: 252 }, aspectRatio: { xs: "310/370", sm: "252/287" }, left: { xs: "14%", sm: "32%", md: 221 }, top: { xs: 0, sm: 150, md: 160 }, angle: 7 },
 ];
 
-/** Two tilted prints that swing into place while a sky-blue cover lifts off. */
+/** Two tilted prints that swing into place while a cream cover lifts off. */
 export default function PhotoStack({ photos }: { photos: { image: StaticImageData; alt: string }[] }) {
   const ref = useRef<HTMLDivElement>(null);
 

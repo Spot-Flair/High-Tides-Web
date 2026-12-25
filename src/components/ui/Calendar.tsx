@@ -38,7 +38,7 @@ export default function Calendar({ selected = [], min, onSelect, variant = "plai
   const [start, end] = selected;
 
   return (
-    <Box sx={{ width: strike ? { xs: 270, sm: 300 } : 300, maxWidth: "100%", minHeight: strike ? { xs: 248, sm: 277 } : 318, p: "10px 14px", bgcolor: "#fff", borderRadius: "5px", border: strike ? "1px solid #eceff4" : 0 }}>
+    <Box sx={{ width: strike ? { xs: 270, sm: 300 } : 300, maxWidth: "100%", minHeight: strike ? { xs: 248, sm: 277 } : 318, p: "10px 14px", bgcolor: "#fff", borderRadius: "5px", border: strike ? "1px solid #ece5db" : 0 }}>
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 32, fontSize: 15 }}>
         <ButtonBase aria-label="Previous month" disabled={!canGoBack} onClick={() => setOffset(offset - 1)} sx={{ p: "8px", visibility: canGoBack ? "visible" : "hidden" }}><Icon name="chevronLeft" size={16} /></ButtonBase>
         <span aria-live="polite">
@@ -64,11 +64,11 @@ export default function Calendar({ selected = [], min, onSelect, variant = "plai
                 gridColumnStart: i === 0 ? leading + 1 : undefined, height: cell, fontSize: 14, fontWeight: strike ? 400 : 700, borderRadius: "4px",
                 color: day === today ? "secondary.main" : "text.primary",
                 "&:hover": { bgcolor: "sky.main" },
-                ...(inRange && { bgcolor: "#fde5df" }),
+                ...(inRange && { bgcolor: "#f3e4d4" }),
                 ...(isSelected && { bgcolor: "secondary.main", color: "#fff", "&:hover": { bgcolor: "secondary.main" } }),
                 "&.Mui-disabled": {
                   color: "text.disabled", fontWeight: 400,
-                  ...(strike && { background: "linear-gradient(to bottom left, transparent calc(50% - .8px), #f1907b 50%, transparent calc(50% + .8px)) center/70% 78% no-repeat" }),
+                  ...(strike && { background: "linear-gradient(to bottom left, transparent calc(50% - .8px), #cf9a68 50%, transparent calc(50% + .8px)) center/70% 78% no-repeat" }),
                 },
               }}
             >

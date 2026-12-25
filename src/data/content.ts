@@ -1,92 +1,97 @@
 import type { StaticImageData } from "next/image";
 import type { IconName } from "@/components/ui/Icon";
-import { beach, boat, cafe, couple, cruiseWide, golf, poolDrink, resort, serviceBar, serviceCafe, servicePool, serviceRestaurant, swimmer, wedding } from "@/assets/images";
+import { aerial, beach, coast, exterior, kingCanopy, lounge, pantry, stairs, surfer, terraceEvening, terraceTable, wave } from "@/assets/images";
+
+// Facts come from the guesthouse's Booking.com, Airbnb, Agoda, Google Maps and Instagram pages.
+
+type Fact = { icon: IconName; label: string };
 
 export const features: { icon: IconName; title: string; text: string }[] = [
-  { icon: "cocktail", title: "Fine Dining", text: "Enjoy elegant ambiance and service that make every meal a memorable experience." },
-  { icon: "beach", title: "Beach Resorts", text: "Enjoy world-class amenities, water sports, and stunning ocean views, all set in a beautiful coast." },
-  { icon: "mask", title: "Local Events", text: "From festivals and markets to concerts and art shows, there’s always something exciting." },
-  { icon: "sail", title: "Cruise", text: "Set sail on a captivating cruise along the stunning views of Mediterranean coastline in Europe." },
-  { icon: "compass", title: "Explore", text: "Discover the beauty and history of the region with our guided sightseeing tours." },
-  { icon: "tent", title: "Camping", text: "Whether you prefer a tent or a cozy cabin, our campsite provides a perfect blend of adventure." },
+  { icon: "cocktail", title: "Community Terrace", text: "Slow down on the shared terrace, with comfy seating and palm trees all around." },
+  { icon: "beach", title: "Weligama Beach", text: "The sand is just 50 m from the house, so you can check the waves before breakfast." },
+  { icon: "mask", title: "Swim & Sunbathe", text: "Weligama Beach is a popular spot for surfing, swimming and lying in the sun." },
+  { icon: "sail", title: "Surf & Stay", text: "The house is made for surfers, with indoor racks for your boards and a Surf & Stay package." },
+  { icon: "compass", title: "Explore", text: "Hire a bike and discover the south coast. Mirissa Beach is about 5 km away." },
+  { icon: "tent", title: "Private Rooms", text: "Six rooms, each with air conditioning, its own bathroom and fast fiber WiFi." },
 ];
 
-export const venues: { title: string; text: string; image: StaticImageData }[] = [
-  { title: "Local Farms", image: poolDrink, text: "Savor the flavors of the Mediterranean at our world-class restaurants. Delight in light bites and refreshing beverages in a serene garden setting." },
-  { title: "Swimming Contest", image: swimmer, text: "Discover nearby islands, hidden bays, and historic landmarks with our day excursions. Perfect for families and groups." },
-  { title: "Sail - Cruise", image: cruiseWide, text: "Learn the art of sailing with our professional instructors. Whether you’re a beginner or looking to refine your skills, our lessons offer expert guidance." },
+export const venues: { title: string; text: string; image: StaticImageData; facts: Fact[] }[] = [
+  { title: "Weligama Beach", image: beach, text: "Surf, swim or sunbathe on one of the south coast’s best-known beaches, a few steps from the house.", facts: [{ icon: "locate", label: "50 m" }, { icon: "person", label: "On foot" }] },
+  { title: "Weligama Town", image: aerial, text: "Cafes, rotti shops and the railway station are all within a short walk of Samaraweera Place.", facts: [{ icon: "locate", label: "100 m" }, { icon: "person", label: "On foot" }] },
+  { title: "The South Coast", image: coast, text: "Abimanagama, Midigama and Mirissa beaches are all within about 5 km, close enough for a day trip.", facts: [{ icon: "locate", label: "3.6 - 5 km" }, { icon: "navigation", label: "Bike hire" }] },
 ];
 
 export const roomPerks = [
-  ["Air Conditioning", "In Room Safe", "Hair Dryer"],
-  ["Coffee Maker", "Fitness Center", "Luxury Bedding"],
-  ["Room Service", "Flat Screen TV", "Room Service"],
-  ["Wi-Fi", "Pet Friendly", "Parking"],
+  ["Air Conditioning", "Private Bathroom", "Shower"],
+  ["Wardrobe", "Fresh Towels", "Bed Linen"],
+  ["Daily Housekeeping", "Shared Pantry", "Free Tea & Coffee"],
+  ["Fiber Wi-Fi", "Surf Racks", "Free Parking"],
 ];
 
-export const testimonials = [
-  { title: "We can’t wait to return to paradise", name: "David", text: "Our stay at Paradise Hotel was absolutely magical. The private yacht charter was the highlight of our trip, offering stunning views." },
-  { title: "Everything exceeded our expectations", name: "Samantha", text: "Paradise Hotel made our honeymoon a dream come true. The sunset cruise was breathtaking, and the level of service was impeccable." },
-  { title: "The entire experience was absolutely fun", name: "Emily", text: "We had the best time learning to sail at Paradise Hotel. The instructors were incredibly knowledgeable and made us feel at ease on the water." },
+export const hosts: { icon: IconName; title: string; text: string; name: string }[] = [
+  { icon: "person", title: "An architect who loves to surf", name: "Claudia, host", text: "Claudia is an Italian architect and interior designer. She loves travel, surfing, nature and beautiful design, and it shows in every room." },
+  { icon: "star", title: "Meet the founders", name: "Kla & Vik", text: "High Tides is the project of Kla and Vik. The guesthouse opened its doors in Weligama in December 2026." },
+  { icon: "guest", title: "Feel at home here", name: "The High Tides team", text: "Come to explore, relax, surf or simply slow down. We speak English, Italian and Portuguese." },
 ];
 
 export const story = [
-  { title: "About us", text: "Our hotel is dedicated to providing an exceptional experience for every guest. Nestled in the heart of Dubai, we offer a perfect blend of modern amenities and timeless elegance. Our team is committed to ensuring your stay is memorable, whether you’re here for business or leisure." },
-  { title: "Why Paradise?", text: "From gourmet dining to relaxing spa treatments, we offer a variety of activities designed to delight and inspire. Explore the local culture with our curated tours, unwind by our infinity pool, or enjoy a private beach picnic. Every moment is crafted to create lasting memories." },
-  { title: "Our History", text: "Our rich history is reflected in our elegant architecture and timeless decor. Over the years, we have welcomed countless guests, each leaving with cherished memories of their stay. Our commitment to excellence has remained unwavering, making us a preferred choice for discerning travelers." },
-  { title: "Awards", text: "Our dedication to providing outstanding service and exceptional experiences has been recognized by industry leaders and guests alike. Some of our recent awards include:" },
+  { title: "About us", text: "High Tides is a small guesthouse at 18 Samaraweera Place, about 50 m from Weligama Beach and 100 m from the town centre. It opened in December 2026 with six private rooms, a shared pantry and a community terrace." },
+  { title: "Why High Tides?", text: "The house is made for surfers and beach lovers. Rooms come with new furnishings, air conditioning and a private bathroom. Boards go on the indoor racks, tea and coffee are free, and self check-in lets you arrive at your own pace." },
+  { title: "Our Hosts", text: "Your host is Claudia, an Italian architect and interior designer who loves travel, surfing and nature. Having been a guest in many places, she wants yours to feel like more than somewhere to sleep." },
+  { title: "Our Rooms", text: "Our six rooms are named after the numbers one to six in Sinhala. You will find the name beside each door:" },
 ];
-export const awards = ["Best Luxury Hotel - 2022", "Top Spa Resort - 2021", "Excellence in Hospitality - 2021"];
+export const roomNames = ["Eka & Deka - one and two", "Tuna & Hathara - three and four", "Paha & Haya - five and six"];
 
 export const amenityLists = [
-  ["Spa Center", "Fine Dining", "Rooftop Bar", "Concierge Service", "Event Space"],
-  ["Fitness Center", "Swimming Pool", "Outdoor Pool", "Wellness Center", "Event Space"],
-  ["Wedding", "Special Occassions", "Party", "Ballroom", "Events"],
+  ["Air Conditioning", "Private Bathrooms", "Fiber Wi-Fi", "Daily Housekeeping", "Free Parking"],
+  ["Community Terrace", "Shared Pantry", "Free Tea & Coffee", "Surf Racks", "Luggage Storage"],
+  ["Self Check-in", "Bike Hire", "Bicycle Parking", "Paid Shuttle", "Smoke-free Rooms"],
 ];
-export const resortCards = [
-  { title: "Cafe Bistro", image: cafe }, { title: "Beach Resort", image: beach },
-  { title: "Special Days", image: wedding }, { title: "Restaurant", image: couple },
+export const houseCards = [
+  { title: "Terrace", image: terraceTable }, { title: "Lounge", image: lounge },
+  { title: "Pantry", image: pantry }, { title: "Garden Stairs", image: stairs },
 ];
 
 export type PackageItem = { image: StaticImageData; badge: string; title: string; text: string };
-const dinner = "A private, 3-course dinner on your balcony or the beach.";
 export const amenityPackages: PackageItem[] = [
-  { image: swimmer, badge: "30% off", title: "Sail Package", text: dinner },
-  { image: poolDrink, badge: "3 days, 2 nights", title: "Romantic Getaway", text: dinner },
+  { image: wave, badge: "Package", title: "Surf & Stay", text: "Your room plus surfing in Weligama. Message us for details and rates." },
+  { image: beach, badge: "50 m away", title: "Weligama Beach", text: "Surfing, swimming and sunbathing, a few steps from the house." },
 ];
 export const packages: (PackageItem & { pill: string; heading: string; copy: string })[] = [
-  { image: boat, badge: "3 days, 2 nights", title: "Sail Package", text: dinner, pill: "Coastal Cruising", heading: "Scenic Cruising", copy: "From exploring ancient ruins to sailing the crystal-clear waters, ParadiseHotel offers a variety of activities that showcase the best of the Mediterranean." },
-  { image: golf, badge: "$99 per person", title: "Golf Event", text: dinner, pill: "A Journey in Rome", heading: "Teaching Golf", copy: "Our expert sommelier will guide you through the tasting, sharing insights into the unique characteristics and stories behind each wine. Perfect for wine enthusiasts and those looking to expand their palate." },
-  { image: resort, badge: "$99 per person", title: "Hiking", text: dinner, pill: "Set Sail", heading: "Advanture Awaits", copy: "Learn to prepare a three-course meal using fresh, local ingredients, and enjoy your culinary creations paired with fine wines. This hands-on experience is ideal for food lovers and aspiring chefs." },
+  { image: wave, badge: "Ask for rates", title: "Surf & Stay", text: "Your room plus surfing in Weligama. Message us for details and rates.", pill: "For Surfers", heading: "Surf & Stay", copy: "Combine your room with surfing in Weligama. The beach is 50 m away and there are indoor racks for your boards. Message us on Instagram for what is included and current rates." },
+  { image: coast, badge: "Bike hire", title: "South Coast", text: "Abimanagama, Midigama and Mirissa beaches are within about 5 km.", pill: "Get Around", heading: "Explore by Bike", copy: "Hire a bike and follow the coast. Abimanagama Beach is 3.6 km from the house, Midigama Beach 4.9 km and Mirissa Beach 5 km. Bicycles can be parked at the guesthouse." },
+  { image: exterior, badge: "Paid shuttle", title: "Easy Arrival", text: "Shuttle on request, free parking and self check-in.", pill: "Getting Here", heading: "Easy Arrival", copy: "Weligama Railway Station is about 300 m from the house and Koggala Airport is 15 km away. We offer a paid shuttle, free parking on site and a lockbox, so you can check yourself in." },
 ];
 export const services: { label: string; image: StaticImageData }[] = [
-  { label: "Restaurant", image: serviceRestaurant }, { label: "Golf Resort", image: golf }, { label: "Pool", image: servicePool },
-  { label: "Bar", image: serviceBar }, { label: "Cafe Bistro", image: serviceCafe },
+  { label: "Terrace", image: terraceEvening }, { label: "Surf Racks", image: surfer }, { label: "Pantry", image: pantry },
+  { label: "Lounge", image: lounge }, { label: "Rooms", image: kingCanopy },
 ];
 
 export const activities: { icon: IconName; label: string }[] = [
-  { icon: "tent", label: "Camp" }, { icon: "fire", label: "Celebrate" }, { icon: "beach", label: "Sunbath" },
-  { icon: "ball", label: "Play" }, { icon: "pocketCompass", label: "Explore" }, { icon: "grill", label: "Eat Well" },
+  { icon: "tent", label: "Stay" }, { icon: "sail", label: "Surf" }, { icon: "beach", label: "Sunbathe" },
+  { icon: "mask", label: "Swim" }, { icon: "pocketCompass", label: "Explore" }, { icon: "cocktail", label: "Unwind" },
 ];
 export const rules = [
-  "Check-in time: 2 pm, Check-out time: 11 am. Early check-in or late check-out requests may incur additional charges depending on room availability.",
-  "The rooms are cleaned every day by our cleaning team. You can make the job of our cleaning staff easier by keeping your personal belongings organized.",
+  "Check-in is from 14:00 to 23:00 and check-out from 09:00 to 10:00. A lockbox lets you check yourself in.",
+  "High Tides is for adults only. Pets, parties and smoking in the rooms are not allowed.",
+  "Please keep quiet between 22:00 and 07:00. The rooms are cleaned every day by our housekeeping team.",
 ];
-export const suiteAmenities = ["High-speed Internet for seamless connectivity.", "Flat-screen TV with international channels.", "In-room minibar with a selection of snacks and beverages.", "Spacious work desk with ergonomic chair.", "Air conditioning with adjustable thermostat.", "Room service available 24/7."];
+export const roomAmenities = ["Air conditioning.", "Private bathroom with shower, toilet and towels.", "Free fiber WiFi.", "Wardrobe or closet and bed linen.", "Daily housekeeping.", "Use of the shared pantry, with free tea and coffee and a fridge."];
 
-export const hotelHighlights = [
-  ["Luxurious Accommodations", "Gourmet Dining", "State-of-the-Art Fitness Center"],
-  ["Relaxing Spa Services", "Infinity Pool", "Business Facilities"],
-  ["Luxurious Accommodations", "Gourmet Dining", "Fitness Center"],
-  ["Concierge Services", "Family-Friendly Amenities", "Prime Location"],
+export const houseHighlights = [
+  ["Air-conditioned Rooms", "Private Bathrooms", "Fast Fiber Wi-Fi"],
+  ["Community Terrace", "Shared Pantry", "Free Tea & Coffee"],
+  ["Indoor Surf Racks", "Bike Hire", "Luggage Storage"],
+  ["Free Parking", "Self Check-in", "50 m to the Beach"],
 ];
 export const experienceItems = [
-  { title: "Dream Weddings", text: "Celebrate your special day in our elegant venues, with customized packages to make your wedding unforgettable." },
-  { title: "Professional Gatherings", text: "Host your next event at HotelHub, where our elegant venues and exceptional service come together to create unforgettable experiences." },
-  { title: "Memorable Social Events", text: "Whether you’re planning a corporate meeting or a grand celebration, we have the perfect space for you." },
+  { title: "Surf Weligama", text: "Weligama Beach is about 50 m from the house. Keep your board on our indoor racks, or ask us about the Surf & Stay package." },
+  { title: "Beaches Nearby", text: "Abimanagama Beach is 3.6 km away, Midigama Beach 4.9 km and Mirissa Beach 5 km. You can hire a bike to get there." },
+  { title: "Sights & History", text: "The Kushtarajagala rock carving is 1.5 km from the house, and Matara Fort is 16 km along the coast." },
 ];
-export const quotes = [
-  { name: "Sarah L.", text: "An amazing experience! The staff was incredibly attentive, and the amenities were top-notch." },
-  { name: "John D.", text: "The perfect getaway. The rooms were luxurious, and the dining options were fantastic." },
-  { name: "Emily R.", text: "I felt right at home. The service was impeccable, and the location was ideal for exploring the city." },
+/** The guesthouse's own lines from Instagram and Airbnb. */
+export const taglines = [
+  { source: "Welcome home", text: "Your little tropical escape." },
+  { source: "South coast vibes", text: "Your home, away from home." },
+  { source: "High Tides Weligama", text: "Come for the waves, stay for the vibes!" },
 ];

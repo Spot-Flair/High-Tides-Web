@@ -2,10 +2,10 @@ import Box from "@mui/material/Box";
 import { site, telHref } from "@/data/site";
 
 export default function FooterContacts() {
-  const { address, email, phone } = site.footer;
+  const { address, instagram, phone } = site.contact;
   const links = [
-    { label: address, href: `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}` },
-    { label: email, href: `mailto:${email}` },
+    { label: `${address} - Show on Google Maps`, href: site.mapUrl },
+    { label: instagram, href: site.links.instagram },
     { label: phone, href: telHref(phone) },
   ];
   return (

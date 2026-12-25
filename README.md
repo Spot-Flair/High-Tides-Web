@@ -1,6 +1,6 @@
 # High Tides Web
 
-Hotel website built with Next.js (App Router), MUI and GSAP.
+Website of High Tides Guesthouse, Weligama. Built with Next.js (App Router), MUI and GSAP.
 
 ## Commands
 
@@ -29,6 +29,6 @@ Breakpoints: phone below 768px, tablet from 768px, desktop from 1100px.
 ## Before launch
 
 - Set `NEXT_PUBLIC_SITE_URL` to the live address. The sitemap, robots file and share links use it.
-- Replace the demo name, contact details and map location in `src/data/site.ts`.
-- Replace the photos in `src/assets/images` with licensed ones.
-- Connect the contact form and booking flow to a backend. Both currently open a prepared email.
+- Add an email address in `src/data/site.ts` if there is one. Until then the contact form copies the message and opens the Instagram chat.
+- Keep the rates in `src/data/rooms.ts` up to date. They were copied from Booking.com for 7-8 January 2027 and exclude taxes.
+- Booking continues on the guesthouse's Booking.com page, with dates, guests and room filled in.

@@ -14,7 +14,7 @@ export default function ContactShortcuts() {
     <PageContainer component="nav" aria-label="Contact shortcuts" sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, gap: { sm: "40px", md: "48px" }, pt: { xs: "50px", sm: 0 }, minHeight: { sm: 100 }, borderBottom: "1px solid", borderColor: "divider", alignItems: "center" }}>
       <BookRoomButton sx={row}>Book a room<Icon name="calendar" size={31} strokeWidth={1.1} /></BookRoomButton>
       <Box component="a" href="#contact" sx={row}>Contact us<Icon name="phoneChat" size={31} strokeWidth={1.1} /></Box>
-      <Box component={Link} href="/booking" sx={row}>Manage bookings<Icon name="person" size={31} strokeWidth={1.1} /></Box>
+      <Box component={Link} href="/booking" sx={row}>Check availability<Icon name="person" size={31} strokeWidth={1.1} /></Box>
     </PageContainer>
   );
 }

@@ -9,7 +9,7 @@ import PageContainer from "./PageContainer";
 
 type Props = { eyebrow: string; heading: string; headingWidth: number; text: string; textWidth: number; href: string };
 
-/** Centred statement that sits on the sky-blue band below a hero. */
+/** Centred statement that sits on the cream band below a hero. */
 export default function IntroSection({ eyebrow, heading, headingWidth, text, textWidth, href }: Props) {
   return (
     <PageContainer sx={{ display: "grid", justifyItems: "center", textAlign: "center" }}>

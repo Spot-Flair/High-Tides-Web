@@ -7,7 +7,9 @@ import Popover from "@mui/material/Popover";
 import Calendar from "@/components/ui/Calendar";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import Stepper from "@/components/ui/Stepper";
+import { plural } from "@/data/rooms";
 import { formatDate, type ISODate } from "@/lib/dates";
+import { MAX_ROOMS } from "./useStay";
 
 /** "stacked": label above value. "row": label left, value right. */
 type Layout = "stacked" | "row";
@@ -49,7 +51,7 @@ function PopoverField({ icon, label, value, layout, children }: FieldProps) {
         anchorEl={anchor}
         onClose={close}
         anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
-        slotProps={{ paper: { "aria-label": label, sx: { borderRadius: "5px", boxShadow: "0 20px 50px rgba(4,42,81,.18)" } } }}
+        slotProps={{ paper: { "aria-label": label, sx: { borderRadius: "5px", boxShadow: "0 20px 50px rgba(27,63,63,.18)" } } }}
       >
         {children(close)}
       </Popover>
@@ -69,33 +71,34 @@ export function DateField({ label, value, min, layout = "stacked", onChange }: D
   );
 }
 
-type Guests = { adults: number; kids: number };
+/** Leave `rooms` out when the guest is booking one specific room. */
+type Guests = { adults: number; rooms?: number };
 type GuestsFieldProps = Guests & { layout?: Layout; onChange: (guests: Partial<Guests>) => void };
 
-export const guestsLabel = ({ adults, kids }: Guests) => `${adults} Adult${adults === 1 ? "" : "s"}, ${kids} Child${kids > 1 ? "ren" : ""}`;
+export const guestsLabel = ({ adults, rooms = 1 }: Guests) => `${plural(adults, "Adult")}, ${plural(rooms, "Room")}`;
 
-export function GuestsField({ adults, kids, layout = "stacked", onChange }: GuestsFieldProps) {
-  const text = guestsLabel({ adults, kids });
+export function GuestsField({ adults, rooms, layout = "stacked", onChange }: GuestsFieldProps) {
+  const text = guestsLabel({ adults, rooms });
   return (
-    <PopoverField icon="guest" label="Guests" layout={layout} value={layout === "row" ? `1 Room, ${text}` : text}>
+    <PopoverField icon="guest" label="Guests" layout={layout} value={text}>
       {() => (
         <Box sx={{ width: 240, p: "10px 20px" }}>
-          <StepperRow label="Adult" value={adults} min={1} onChange={(value) => onChange({ adults: value })} />
-          <StepperRow label="Child" value={kids} onChange={(value) => onChange({ kids: value })} />
+          <StepperRow label="Adult" value={adults} min={1} max={rooms ? MAX_ROOMS * 2 : 2} onChange={(value) => onChange({ adults: value })} />
+          {rooms && <StepperRow label="Room" value={rooms} min={Math.ceil(adults / 2)} max={MAX_ROOMS} onChange={(value) => onChange({ rooms: value })} />}
         </Box>
       )}
     </PopoverField>
   );
 }
 
-type StepperRowProps = { label: string; icon?: IconName; value: number; min?: number; height?: number; onChange: (value: number) => void };
+type StepperRowProps = { label: string; icon?: IconName; value: number; min?: number; max?: number; height?: number; onChange: (value: number) => void };
 
-export function StepperRow({ label, icon, value, min, height = 50, onChange }: StepperRowProps) {
+export function StepperRow({ label, icon, value, min, max, height = 50, onChange }: StepperRowProps) {
   return (
     <Box sx={{ display: "flex", alignItems: "center", gap: "10px", height, typography: "button" }}>
       {icon && <Icon name={icon} size={13} strokeWidth={1.4} />}
       <Box component="span" sx={{ flex: 1 }}>{label}</Box>
-      <Stepper label={label} value={value} min={min} onChange={onChange} />
+      <Stepper label={label} value={value} min={min} max={max} onChange={onChange} />
     </Box>
   );
 }

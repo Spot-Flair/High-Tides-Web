@@ -5,11 +5,11 @@ import Box from "@mui/material/Box";
 import Calendar from "@/components/ui/Calendar";
 import type { ISODate } from "@/lib/dates";
 
-const swatch = { width: 28, height: 28, bgcolor: "#fff", border: "1px solid #eceff4", borderRadius: "2px" };
+const swatch = { width: 28, height: 28, bgcolor: "#fff", border: "1px solid #ece5db", borderRadius: "2px" };
 const legend = [
   { label: "Your Selection", sx: { ...swatch, bgcolor: "secondary.main" } },
-  { label: "Available", sx: swatch },
-  { label: "Not Available", sx: { ...swatch, background: "linear-gradient(to top right, #fff calc(50% - .5px), #f3b4a6 50%, #fff calc(50% + .5px))" } },
+  { label: "Open to request", sx: swatch },
+  { label: "Past date", sx: { ...swatch, background: "linear-gradient(to top right, #fff calc(50% - .5px), #dcb591 50%, #fff calc(50% + .5px))" } },
 ];
 
 export default function AvailabilityCalendar() {
